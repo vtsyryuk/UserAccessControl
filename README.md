@@ -66,13 +66,7 @@ Analysis, activation, coverage, and quality-gate behavior are documented in [the
 
 ## Publish
 
-Packages are deployed to GitHub Packages by the `Publish` workflow when a GitHub release is created, or when the workflow is run manually.
-
-```bash
-./gradlew publish -PreleaseVersion=2.0.0
-```
-
-To run the same publish path locally, provide GitHub Packages credentials through `gpr.user`/`gpr.key` Gradle properties or `GITHUB_ACTOR`/`GITHUB_TOKEN` environment variables.
+See **Versioned packages and deployment archives** below for current coordinates and release instructions.
 
 ## Basic Usage
 
@@ -169,3 +163,29 @@ PLAYWRIGHT_BASE_URL=https://useraccesscontrol.onrender.com npm run test:e2e
 - Exact identity fields are more specific than wildcard fields when permissions are scored.
 - If the best matching permissions conflict, `NONE` wins over `READ` or `WRITE`.
 - The demo lease store is in-memory and releases expired leases with a scheduled cleanup task.
+
+## Versioned packages and deployment archives
+
+Current release: **2.0.3** (tag `v2.0.3`). Java 25 is required.
+
+Maven coordinates: `vt.uac:uacjava:2.0.3`. The Maven-compatible repository is `https://maven.pkg.github.com/vtsyryuk/UserAccessControl`.
+
+```groovy
+repositories {
+    mavenCentral()
+    maven {
+        url = uri('https://maven.pkg.github.com/vtsyryuk/UserAccessControl')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+dependencies { implementation 'vt.uac:uacjava:2.0.3' }
+```
+
+GitHub Packages requires authentication for downloads, including public Maven packages. For local consumers use a classic token with `read:packages`; for another repository's Actions workflow, grant that repository package access and use its `GITHUB_TOKEN`. Keep credentials in environment variables or secrets. This is a Maven-compatible GitHub registry, not Maven Central.
+
+[Download release artifacts](https://github.com/vtsyryuk/UserAccessControl/releases/tag/v2.0.3) for direct deployment or offline testing: library/demo JARs, sources, Javadoc, POM/module metadata, application ZIP/TAR archives with dependencies and launch scripts, and `SHA256SUMS`. Extract the application archive and run its `bin/` launcher; set `PORT` to choose the demo's HTTP port. Verify downloads with `sha256sum -c SHA256SUMS`.
+
+The Publish workflow validates every PR, starts the packaged demo and checks `/health`. Publishing a `v<VERSION>` GitHub release publishes the Maven package, resolves it from a fresh Gradle consumer, and attaches verified release files. Manual runs only validate unless `publish` is enabled; publishing requires an existing tag/release at exactly the verified commit. Update `VERSION` before the next release. Existing versions and release assets are never overwritten.
