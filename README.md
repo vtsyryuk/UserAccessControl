@@ -17,9 +17,9 @@ Small Java access-control helper library for resolving the effective permission 
 
 | Build | Line Coverage | Branch Coverage | Instruction Coverage | Workflow Run |
 | --- | ---: | ---: | ---: | --- |
-| ✅ Passing | 100.00% | 93.42% | 99.25% | [#105](https://github.com/vtsyryuk/UserAccessControl/actions/runs/46591591069) |
+| ✅ Passing | 100.00% | 93.42% | 99.25% | [#111](https://github.com/vtsyryuk/UserAccessControl/actions/runs/47086521408) |
 
-Last updated from `master` at 2026-12-01 06:35 UTC for commit `70d585c`.
+Last updated from `master` at 2026-12-03 10:29 UTC for commit `900b0be`.
 <!-- ci-status:end -->
 
 ## Project Links
